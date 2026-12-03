@@ -36,9 +36,8 @@
   form.show{display:flex}
   input{flex:1;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:14px;font-size:16px}
   form button{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:0 16px;font-weight:700;font-size:15px;cursor:pointer}
-  .beta{margin:18px auto 0;max-width:480px;border:1px solid var(--accent);border-radius:12px;padding:16px 18px;text-align:left;color:var(--muted);font-size:15px}
-  .beta b{display:block;color:var(--accent);font-size:17px;margin-bottom:4px}
-  .beta form{margin-top:12px}
+  .beta{margin-top:10px;color:var(--muted);font-size:14px}
+  .beta .tag{display:inline-block;background:var(--accent);color:var(--on);font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-right:4px}
   .prize{background:var(--accent);color:var(--on);border-radius:14px;padding:22px;margin:0 0 34px}
   .prize .big{font-size:48px;font-weight:900;line-height:1.1;margin-top:4px;white-space:nowrap}
   .prize ul{margin:12px 0 0;padding-left:18px}
@@ -70,16 +69,14 @@
   <div class="cta">
     <a class="btn" href="app/" style="text-decoration:none">Jetzt im Browser mitmachen →</a>
     <!-- Testphase (Henry, 03.12.2026): Bis TikTok die Anmeldung für alle freigibt, klappt der Login nur für Testkonten.
-         Damit neue Besucher nicht denken, es sei kaputt: Hinweis + Warteliste direkt unter dem Knopf. Nach der Freigabe entfernen. -->
-    <div class="beta">
-      <b>Wir sind gerade in der Testphase.</b>
-      Die Anmeldung mit TikTok wird in Kürze für alle freigeschaltet. Trag dich ein, dann sagen wir dir sofort Bescheid, wenn du mitmachen kannst.
-      <form id="mail" class="show">
-        <input type="email" id="email" placeholder="Deine E-Mail" autocomplete="email">
-        <button type="submit">Bescheid geben</button>
-      </form>
-      <div class="count" id="count"></div>
-    </div>
+         Kurzer Hinweis direkt am Knopf. Nach der Freigabe entfernen. -->
+    <div class="beta"><span class="tag">Testphase</span> Anmeldung für alle in wenigen Tagen</div>
+    <button class="web" id="want" style="background:transparent;cursor:pointer;font-family:inherit">Ich würde mitmachen</button>
+    <div class="count" id="count"></div>
+    <form id="mail">
+      <input type="email" id="email" placeholder="E-Mail (freiwillig)" autocomplete="email">
+      <button type="submit">Bescheid geben</button>
+    </form>
     <div class="count">Die iPhone-App kommt bald in den App Store.</div>
   </div>
 
@@ -133,14 +130,23 @@
     const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(email ? { email } : {}) });
     return r.json();
   }
+  // Ein Tipp zählt (ohne E-Mail). Danach erscheint freiwillig das E-Mail-Feld.
+  const btn = document.getElementById('want');
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = 'Danke!';
+    try {
+      const d = await send();
+      count.textContent = d.count > 1 ? `Du und ${d.count - 1} andere wollen mitmachen. Willst du Bescheid bekommen, wenn's losgeht?` : 'Danke! Willst du Bescheid bekommen, wenn\'s losgeht?';
+    } catch { count.textContent = 'Danke! Willst du Bescheid bekommen, wenn\'s losgeht?'; }
+    form.classList.add('show');
+  });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = document.getElementById('email').value.trim();
     if (!email) return;
-    let d = null;
-    try { d = await send(email); } catch {}
+    try { await send(email); } catch {}
     form.innerHTML = '<div style="color:var(--accent);margin:auto">Eingetragen. Wir sagen dir Bescheid, sobald es losgeht.</div>';
-    if (d && d.count > 1) count.textContent = `Du und ${d.count - 1} andere sind schon auf der Liste.`;
   });
 </script>
 </body>
