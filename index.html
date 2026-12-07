@@ -18,6 +18,15 @@
   .logo{font-weight:800;font-size:22px;letter-spacing:2px;display:flex;align-items:center;gap:10px}
   .logo img{width:42px;height:42px;display:block;margin:-4px -4px -4px -8px}
   .logo span{color:var(--accent)}
+  nav{display:flex;align-items:center;gap:18px;font-size:15px}
+  nav a{color:var(--muted);text-decoration:none}
+  nav a:hover{color:var(--text)}
+  nav a.login{color:var(--on);background:var(--accent);font-weight:800;border-radius:10px;padding:9px 16px}
+  @media(max-width:640px){nav a:not(.login){display:none}}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700}
+  .faq p{color:var(--muted);margin:8px 0 0}
+  .sub{color:var(--muted);font-size:14px;margin-top:10px}
   .hero{padding:30px 0 10px;text-align:center}
   .hero h1{font-size:clamp(30px,7vw,48px);line-height:1.12;margin:0 0 14px;font-weight:800}
   .hero h1 em{font-style:normal;color:var(--accent)}
@@ -54,7 +63,16 @@
 </head>
 <body>
 <div class="wrap">
-  <header><div class="logo"><img src="logo-zeichen.svg" alt=""><div>CLIP <span>✦ STAR</span></div></div></header>
+  <header>
+    <a class="logo" href="./" style="color:inherit;text-decoration:none"><img src="logo-zeichen.svg" alt=""><div>CLIP <span>✦ STAR</span></div></a>
+    <nav>
+      <a href="#so-gehts">So geht's</a>
+      <a href="#funktionen">Funktionen</a>
+      <a href="#premium">Premium</a>
+      <a href="#faq">FAQ</a>
+      <a class="login" href="app/konto">Anmelden</a>
+    </nav>
+  </header>
 
   <section class="hero">
     <h1>Wer wird <em>Clipstar</em> des Monats?</h1>
@@ -67,17 +85,8 @@
   </div>
 
   <div class="cta">
-    <a class="btn" href="app/" style="text-decoration:none">Jetzt im Browser mitmachen →</a>
-    <!-- Testphase (Henry, 03.12.2026): Bis TikTok die Anmeldung für alle freigibt, klappt der Login nur für Testkonten.
-         Kurzer Hinweis direkt am Knopf. Nach der Freigabe entfernen. -->
-    <div class="beta"><span class="tag">Testphase</span> Anmeldung für alle in wenigen Tagen</div>
-    <button class="web" id="want" style="background:transparent;cursor:pointer;font-family:inherit">Ich würde mitmachen</button>
-    <div class="count" id="count"></div>
-    <form id="mail">
-      <input type="email" id="email" placeholder="E-Mail (freiwillig)" autocomplete="email">
-      <button type="submit">Bescheid geben</button>
-    </form>
-    <div class="count">Die iPhone-App kommt bald in den App Store.</div>
+    <a class="btn" href="app/konto" style="text-decoration:none">Mit TikTok anmelden →</a>
+    <div class="sub">Kostenlos · direkt im Browser · iPhone-App kommt bald in den App Store</div>
   </div>
 
   <div class="prize">
@@ -90,25 +99,51 @@
     </ul>
   </div>
 
-  <h2>So funktioniert's</h2>
+  <h2 id="so-gehts">So funktioniert's</h2>
   <div class="steps">
     <div class="card"><span class="num">1</span><b style="display:inline">Mit TikTok anmelden</b><br><span>Wir lesen nur deine öffentlichen Clips und Zahlen. Dein Passwort sehen wir nie.</span></div>
     <div class="card"><span class="num">2</span><b style="display:inline">Bei der Rangliste mitmachen</b><br><span>Kostenlos. Es zählt dein bester einzelner Clip des Monats.</span></div>
     <div class="card"><span class="num">3</span><b style="display:inline">Clipstar des Monats werden</b><br><span>Am 7. wird ausgewertet. Platz 1 gewinnt das Preisgeld und den Shoutout.</span></div>
   </div>
 
-  <h2>Was Clipstar noch kann</h2>
+  <h2 id="funktionen">Was Clipstar noch kann</h2>
   <div class="features">
     <div class="card"><b>Live-Rangliste</b><span>Sieh, wo du stehst, und wer gerade auf Platz 1 ist. Stündlich aktuell.</span></div>
     <div class="card"><b>Bilanz</b><span>Welche Clips laufen, wann du posten solltest und welche Länge am besten zieht.</span></div>
     <div class="card"><b>Meistgeclippte Streamer</b><span>Wer auf Twitch gerade am meisten geclippt wird, jede Woche neu.</span></div>
     <div class="card"><b>Coach</b><span>Frag alles rund ums Clippen oder schick einen Screenshot deiner TikTok-Statistik.</span></div>
   </div>
+
+  <h2 id="premium">Premium</h2>
+  <div class="card" style="margin-bottom:36px;border-color:var(--accent)">
+    <b>Zeig mir, wie ich nach oben komme</b>
+    <span>Mitmachen ist kostenlos. Mit Premium siehst du zusätzlich die ganze Tabelle, wie viel dir bis zum nächsten Platz fehlt, was die Top 10 anders machen und warum dein bester Clip zieht. Dazu Ligen und mehr Fragen an den Coach. 7 Tage gratis testen, danach monatlich kündbar.</span>
+  </div>
+
+  <h2 id="faq">Häufige Fragen</h2>
+  <div class="faq" style="margin-bottom:36px">
+    <details><summary>Was sieht Clipstar von meinem TikTok?</summary><p>Nur dein öffentliches Profil, deine Kontozahlen und deine öffentlichen Videos mit Aufrufen, Likes, Kommentaren und Teilungen. Keine privaten Videos, keine Nachrichten, nie dein Passwort.</p></details>
+    <details><summary>Kostet das etwas?</summary><p>Nein. Anmelden, Rangliste, Bilanz und Coach sind kostenlos. Premium ist freiwillig.</p></details>
+    <details><summary>Welche Clips zählen?</summary><p>Dein bester einzelner Clip des Monats, getrennt nach Aufrufen und Likes. Es zählen echte Clips von Streamern und anderen Personen des öffentlichen Lebens, keine KI-Videos.</p></details>
+    <details><summary>Wann wird ausgewertet?</summary><p>Immer am 7. des Folgemonats. Die Gewinner stehen danach in der App unter „Alle Gewinner“.</p></details>
+    <details><summary>Wie lösche ich mein Konto?</summary><p>In der App unter Profil → „Konto löschen“. Dann sind alle deine Daten weg.</p></details>
+  </div>
+
+  <div class="cta">
+    <div style="color:var(--muted);margin-bottom:6px">Noch nicht bereit? Sag uns, dass du dabei wärst.</div>
+    <button class="web" id="want" style="background:transparent;cursor:pointer;font-family:inherit">Ich würde mitmachen</button>
+    <div class="count" id="count"></div>
+    <form id="mail">
+      <input type="email" id="email" placeholder="E-Mail (freiwillig)" autocomplete="email">
+      <button type="submit">Bescheid geben</button>
+    </form>
+  </div>
 </div>
 
 <footer>
-  <a href="datenschutz.html">Datenschutz</a>·<a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>·<a href="impressum.html">Impressum</a>
-  <div style="margin-top:8px">© 2026 Clipstar</div>
+  <a href="app/konto">Anmelden</a>·<a href="datenschutz.html">Datenschutz</a>·<a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>·<a href="impressum.html">Impressum</a>
+  <div style="margin-top:8px">Privacy Policy and Terms of Service in English: <a href="datenschutz.html#en" style="margin:0">Privacy</a> · <a href="nutzungsbedingungen.html#en" style="margin:0">Terms</a></div>
+  <div style="margin-top:8px">© 2026 Clipstar · Henry Köhl, Osdorf · <a href="mailto:info@hk-novadesigns.de" style="margin:0">info@hk-novadesigns.de</a></div>
 </footer>
 
 <script>
