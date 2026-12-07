@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ – Clipstar</title>
+<meta name="description" content="Häufige Fragen zu Clipstar.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#07090A;--surface:#0E1210;--line:#1C221D;--text:#E9EEE6;--muted:#8E998A;--accent:#C8F560;--on:#07090A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:22px;letter-spacing:2px;display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.logo img{width:42px;height:42px;display:block;margin:-4px -4px -4px -8px}
+.logo span{color:var(--accent)}
+nav{display:flex;align-items:center;gap:18px;font-size:15px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover,nav a.on{color:var(--text)}
+nav a.login{color:var(--on);background:var(--accent);font-weight:800;border-radius:10px;padding:9px 16px}
+@media(max-width:700px){nav a:not(.login){display:none}}
+.mnav{display:none;gap:14px;overflow-x:auto;padding:0 0 14px;font-size:15px}
+.mnav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.mnav a.on{color:var(--accent)}
+@media(max-width:700px){.mnav{display:flex}}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:20px 0 12px}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:24px;margin:40px 0 12px}
+p.lead{color:var(--muted);font-size:18px;margin:0 0 24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.muted{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border-radius:12px;font-weight:800;font-size:18px;padding:15px 28px;text-decoration:none}
+.feature{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin:34px 0}
+.feature img{width:240px;border-radius:24px;border:2px solid var(--line);display:block}
+.feature h2{margin-top:0}
+.feature ul{color:var(--muted);padding-left:18px}
+@media(max-width:640px){.feature{grid-template-columns:1fr}.feature img{width:70%;margin:0 auto}}
+table{width:100%;border-collapse:collapse;margin:10px 0 20px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+td.y{color:var(--accent);font-weight:800}
+td.n{color:var(--muted)}
+.rules li{margin:8px 0}
+.rules .no::marker{content:"✕  ";color:#FF5A5F}
+.rules .ok::marker{content:"✓  ";color:var(--accent)}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700}
+.faq p{color:var(--muted);margin:8px 0 0}
+.cta{text-align:center;margin:44px 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--muted);margin:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html"><img src="logo-zeichen.svg" alt=""><div>CLIP <span>✦ STAR</span></div></a>
+    <nav>
+      <a href="funktionen.html">Funktionen</a>
+      <a href="regeln.html">Regeln</a>
+      <a href="premium.html">Premium</a>
+      <a href="faq.html" class="on">FAQ</a>
+      <a href="ueber-uns.html">Über uns</a>
+      <a class="login" href="app/konto">Anmelden</a>
+    </nav>
+  </header>
+  <div class="mnav"><a href="index.html">Start</a> <a href="funktionen.html">Funktionen</a> <a href="regeln.html">Regeln</a> <a href="premium.html">Premium</a> <a href="faq.html" class="on">FAQ</a> <a href="ueber-uns.html">Über uns</a></div>
+
+  <h1>Häufige <em>Fragen</em></h1>
+  <div class="faq">
+    <details open><summary>Was ist Clipstar?</summary><p>Eine App für Clipper, also Leute, die Ausschnitte aus Streams und von bekannten Personen auf TikTok posten. Jeden Monat gibt es eine Rangliste: Dein bester Clip tritt automatisch gegen Clipper aus ganz Deutschland an.</p></details>
+    <details><summary>Wie melde ich mich an?</summary><p>Über „Anmelden“ oben rechts oder unter <a href="app/konto" style="color:var(--accent)">clipstar.eu/app</a> mit der offiziellen Funktion „Mit TikTok anmelden“. Die iPhone-App kommt bald in den App Store.</p></details>
+    <details><summary>Was sieht Clipstar von meinem TikTok?</summary><p>Nur dein öffentliches Profil (Name, Profilbild, Bio), deine Kontozahlen und deine öffentlichen Videos mit Aufrufen, Likes, Kommentaren und Teilungen. Keine privaten Videos, keine Nachrichten, nie dein Passwort. Details in der <a href="datenschutz.html" style="color:var(--accent)">Datenschutzerklärung</a>.</p></details>
+    <details><summary>Kostet das etwas?</summary><p>Nein. Anmelden, Rangliste, Bilanz und Coach sind kostenlos. <a href="premium.html" style="color:var(--accent)">Premium</a> ist freiwillig.</p></details>
+    <details><summary>Welche Clips zählen?</summary><p>Dein bester einzelner Clip des Monats, getrennt nach Aufrufen und Likes. Es zählen echte Clips von Streamern und anderen Personen des öffentlichen Lebens, keine KI-Videos. Alle <a href="regeln.html" style="color:var(--accent)">Regeln</a>.</p></details>
+    <details><summary>Wann wird ausgewertet?</summary><p>Immer am 7. des Folgemonats. Die Gewinner stehen danach in der App unter „Alle Gewinner“.</p></details>
+    <details><summary>Wie lösche ich mein Konto?</summary><p>In der App unter Profil → „Konto löschen“. Dann sind alle deine Daten gelöscht und der Zugang zu TikTok wird zurückgegeben.</p></details>
+    <details><summary>Wie erreiche ich euch?</summary><p>Per E-Mail an <a href="mailto:info@hk-novadesigns.de" style="color:var(--accent)">info@hk-novadesigns.de</a>.</p></details>
+  </div>
+  <div class="cta">
+    <a class="btn" href="app/konto">Mit TikTok anmelden →</a>
+    <div class="muted" style="margin-top:10px;font-size:14px">Kostenlos · direkt im Browser · iPhone-App kommt bald</div>
+  </div>
+
+</div>
+<footer>
+  <a href="funktionen.html">Funktionen</a>·<a href="regeln.html">Regeln</a>·<a href="premium.html">Premium</a>·<a href="faq.html">FAQ</a>·<a href="ueber-uns.html">Über uns</a>
+  <div style="margin-top:8px"><a href="app/konto">Anmelden</a>·<a href="datenschutz.html">Datenschutz</a>·<a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>·<a href="impressum.html">Impressum</a></div>
+  <div style="margin-top:8px">Privacy Policy and Terms of Service in English: <a href="datenschutz.html#en" style="margin:0">Privacy</a> · <a href="nutzungsbedingungen.html#en" style="margin:0">Terms</a></div>
+  <div style="margin-top:8px">© 2026 Clipstar · Henry Köhl, Osdorf · <a href="mailto:info@hk-novadesigns.de" style="margin:0">info@hk-novadesigns.de</a></div>
+</footer>
+</body>
+</html>

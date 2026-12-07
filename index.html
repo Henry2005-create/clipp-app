@@ -22,7 +22,11 @@
   nav a{color:var(--muted);text-decoration:none}
   nav a:hover{color:var(--text)}
   nav a.login{color:var(--on);background:var(--accent);font-weight:800;border-radius:10px;padding:9px 16px}
-  @media(max-width:640px){nav a:not(.login){display:none}}
+  @media(max-width:700px){nav a:not(.login){display:none}}
+  .mnav{display:none;gap:14px;overflow-x:auto;padding:0 0 14px;font-size:15px}
+  .mnav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+  .mnav a.on{color:var(--accent)}
+  @media(max-width:700px){.mnav{display:flex}}
   .faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
   .faq summary{cursor:pointer;font-weight:700}
   .faq p{color:var(--muted);margin:8px 0 0}
@@ -45,8 +49,6 @@
   form.show{display:flex}
   input{flex:1;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:14px;font-size:16px}
   form button{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:0 16px;font-weight:700;font-size:15px;cursor:pointer}
-  .beta{margin-top:10px;color:var(--muted);font-size:14px}
-  .beta .tag{display:inline-block;background:var(--accent);color:var(--on);font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-right:4px}
   .prize{background:var(--accent);color:var(--on);border-radius:14px;padding:22px;margin:0 0 34px}
   .prize .big{font-size:48px;font-weight:900;line-height:1.1;margin-top:4px;white-space:nowrap}
   .prize ul{margin:12px 0 0;padding-left:18px}
@@ -66,13 +68,15 @@
   <header>
     <a class="logo" href="./" style="color:inherit;text-decoration:none"><img src="logo-zeichen.svg" alt=""><div>CLIP <span>✦ STAR</span></div></a>
     <nav>
-      <a href="#so-gehts">So geht's</a>
-      <a href="#funktionen">Funktionen</a>
-      <a href="#premium">Premium</a>
-      <a href="#faq">FAQ</a>
+      <a href="funktionen.html">Funktionen</a>
+      <a href="regeln.html">Regeln</a>
+      <a href="premium.html">Premium</a>
+      <a href="faq.html">FAQ</a>
+      <a href="ueber-uns.html">Über uns</a>
       <a class="login" href="app/konto">Anmelden</a>
     </nav>
   </header>
+  <div class="mnav"><a href="index.html" class="on">Start</a> <a href="funktionen.html">Funktionen</a> <a href="regeln.html">Regeln</a> <a href="premium.html">Premium</a> <a href="faq.html">FAQ</a> <a href="ueber-uns.html">Über uns</a></div>
 
   <section class="hero">
     <h1>Wer wird <em>Clipstar</em> des Monats?</h1>
@@ -102,7 +106,7 @@
   <h2 id="so-gehts">So funktioniert's</h2>
   <div class="steps">
     <div class="card"><span class="num">1</span><b style="display:inline">Mit TikTok anmelden</b><br><span>Wir lesen nur deine öffentlichen Clips und Zahlen. Dein Passwort sehen wir nie.</span></div>
-    <div class="card"><span class="num">2</span><b style="display:inline">Bei der Rangliste mitmachen</b><br><span>Kostenlos. Es zählt dein bester einzelner Clip des Monats.</span></div>
+    <div class="card"><span class="num">2</span><b style="display:inline">Bei der Rangliste mitmachen</b><br><span>Kostenlos. Es zählt dein bester einzelner Clip des Monats. <a href="regeln.html" style="color:var(--accent)">Alle Regeln →</a></span></div>
     <div class="card"><span class="num">3</span><b style="display:inline">Clipstar des Monats werden</b><br><span>Am 7. wird ausgewertet. Platz 1 gewinnt das Preisgeld und den Shoutout.</span></div>
   </div>
 
@@ -113,11 +117,12 @@
     <div class="card"><b>Meistgeclippte Streamer</b><span>Wer auf Twitch gerade am meisten geclippt wird, jede Woche neu.</span></div>
     <div class="card"><b>Coach</b><span>Frag alles rund ums Clippen oder schick einen Screenshot deiner TikTok-Statistik.</span></div>
   </div>
+  <p style="margin:-20px 0 36px"><a href="funktionen.html" style="color:var(--accent)">Alle Funktionen mit Bildern aus der App →</a></p>
 
   <h2 id="premium">Premium</h2>
   <div class="card" style="margin-bottom:36px;border-color:var(--accent)">
     <b>Zeig mir, wie ich nach oben komme</b>
-    <span>Mitmachen ist kostenlos. Mit Premium siehst du zusätzlich die ganze Tabelle, wie viel dir bis zum nächsten Platz fehlt, was die Top 10 anders machen und warum dein bester Clip zieht. Dazu Ligen und mehr Fragen an den Coach. 7 Tage gratis testen, danach monatlich kündbar.</span>
+    <span>Mitmachen ist kostenlos. Mit Premium siehst du zusätzlich die ganze Tabelle, wie viel dir bis zum nächsten Platz fehlt, was die Top 10 anders machen und warum dein bester Clip zieht. Dazu Ligen und mehr Fragen an den Coach. 7 Tage gratis testen, danach monatlich kündbar. <a href="premium.html" style="color:var(--accent)">Free und Premium im Vergleich →</a></span>
   </div>
 
   <h2 id="faq">Häufige Fragen</h2>
@@ -127,6 +132,7 @@
     <details><summary>Welche Clips zählen?</summary><p>Dein bester einzelner Clip des Monats, getrennt nach Aufrufen und Likes. Es zählen echte Clips von Streamern und anderen Personen des öffentlichen Lebens, keine KI-Videos.</p></details>
     <details><summary>Wann wird ausgewertet?</summary><p>Immer am 7. des Folgemonats. Die Gewinner stehen danach in der App unter „Alle Gewinner“.</p></details>
     <details><summary>Wie lösche ich mein Konto?</summary><p>In der App unter Profil → „Konto löschen“. Dann sind alle deine Daten weg.</p></details>
+    <p><a href="faq.html" style="color:var(--accent)">Alle Fragen →</a></p>
   </div>
 
   <div class="cta">
@@ -141,7 +147,8 @@
 </div>
 
 <footer>
-  <a href="app/konto">Anmelden</a>·<a href="datenschutz.html">Datenschutz</a>·<a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>·<a href="impressum.html">Impressum</a>
+  <a href="funktionen.html">Funktionen</a>·<a href="regeln.html">Regeln</a>·<a href="premium.html">Premium</a>·<a href="faq.html">FAQ</a>·<a href="ueber-uns.html">Über uns</a>
+  <div style="margin-top:8px"><a href="app/konto">Anmelden</a>·<a href="datenschutz.html">Datenschutz</a>·<a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>·<a href="impressum.html">Impressum</a></div>
   <div style="margin-top:8px">Privacy Policy and Terms of Service in English: <a href="datenschutz.html#en" style="margin:0">Privacy</a> · <a href="nutzungsbedingungen.html#en" style="margin:0">Terms</a></div>
   <div style="margin-top:8px">© 2026 Clipstar · Henry Köhl, Osdorf · <a href="mailto:info@hk-novadesigns.de" style="margin:0">info@hk-novadesigns.de</a></div>
 </footer>
