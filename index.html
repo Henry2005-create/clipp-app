@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clipstar – Wer wird Clipstar des Monats?</title>
-<meta name="description" content="Die Rangliste für deutsche Clipper. Dein bester TikTok-Clip des Monats gewinnt Preisgeld und einen Shoutout auf unserem TikTok und Instagram.">
-<meta property="og:title" content="Clipstar – Wer wird Clipstar des Monats?">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Clipstar – Werde einer der ersten 100</title>
+<meta name="description" content="Werde einer der ersten 100 Clipper bei Clipstar und sichere dir das Gründungs-Abzeichen. Sind 100 dabei, startet das Turnier für deutsche Clipper.">
+<meta property="og:title" content="Clipstar – Werde einer der ersten 100">
+<meta property="og:description" content="Werde einer der ersten 100 Clipper bei Clipstar und sichere dir das Gründungs-Abzeichen. Sind 100 dabei, startet das Turnier für deutsche Clipper.">
 <meta property="og:image" content="https://clipstar.eu/clipstar-logo.png">
-<meta property="og:description" content="Die Rangliste für deutsche Clipper. Preisgeld + Shoutout für den besten Clip des Monats.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root{--bg:#07090A;--surface:#0E1210;--line:#1C221D;--text:#E9EEE6;--muted:#8E998A;--accent:#C8F560;--on:#07090A}
   *{box-sizing:border-box}
@@ -67,6 +67,24 @@
   footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px;text-align:center}
   footer a{color:var(--muted);margin:0 8px;display:inline-block}
   @media(min-width:640px){.features{grid-template-columns:1fr 1fr}}
+
+  .hero h1{font-size:clamp(36px,9vw,64px);line-height:1.05;text-wrap:balance}
+  .plaetze{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:560px;margin:30px auto 12px}
+  .plaetze i{aspect-ratio:1;border:1px solid #2C352D;border-radius:3px;background:var(--surface)}
+  .plaetze i.voll{background:var(--accent);border-color:var(--accent)}
+  .plaetze i.du{border:2px solid var(--accent);box-shadow:0 0 14px #C8F56088}
+  .plaetze i.du.voll{background:var(--text);border-color:var(--text)}
+  @media(max-width:480px){.plaetze{gap:4px;margin-top:22px}.hero{padding-top:4px}}
+  .stand{font-size:17px;min-height:27px}
+  .stand b{color:var(--accent)}
+  .abz{display:inline-flex;align-items:center;gap:12px;border:2px solid var(--accent);border-radius:12px;padding:10px 16px 10px 10px;background:var(--bg)}
+  .abz img{width:44px;height:44px;display:block}
+  .abz strong{display:block;font-size:17px;line-height:1.2;color:var(--text)}
+  .abz span{color:var(--accent);font-weight:800;font-size:15px}
+  .gruender{display:flex;flex-wrap:wrap;gap:18px;align-items:center;margin-bottom:36px}
+  .gruender p{flex:1 1 260px;margin:0;color:var(--muted)}
+  :focus-visible{outline:3px solid var(--text);outline-offset:3px}
+  .prize .big{white-space:normal}
 </style>
 </head>
 <body>
@@ -84,121 +102,81 @@
   <div class="mnav"><a href="index.html" class="on">Start</a> <a href="funktionen.html">Funktionen</a> <a href="regeln.html">Regeln</a> <a href="faq.html">FAQ</a> <a href="ueber-uns.html">Über uns</a></div>
 
   <section class="hero">
-    <div class="pill">★ Startrunde: Januar 2027</div>
-    <h1>Gewinne <em>100&nbsp;€</em> mit deinem besten Clip</h1>
-    <p>Du postest Clips von Streamern? Dann mach mit. Der beste Clip des Monats gewinnt.</p>
-    <a class="btn big" href="app/konto">Kostenlos mitmachen →</a>
-    <div class="sub">Mit TikTok anmelden, bei der Rangliste mitmachen, fertig. Dein Passwort sehen wir nie.</div>
-    <ul class="quick">
-      <li><b>Du postest wie immer</b> auf deinem TikTok. Hochladen musst du hier nichts.</li>
-      <li><b>Dein bester Clip zählt automatisch.</b> 100&nbsp;€ für die meisten Aufrufe, 100&nbsp;€ für die meisten Likes.</li>
-      <li><b>Noch sind wenige dabei.</b> Deine Chance ist gerade richtig hoch.</li>
-    </ul>
+    <div class="pill">Turnier für deutsche Clipper</div>
+    <h1 id="titel">Werde einer der <em>ersten 100</em></h1>
+    <p id="unter">Du postest Clips von Streamern? Sichere dir das Gründungs-Abzeichen. Sind 100 Clipper dabei, startet das Turnier.</p>
+    <div class="plaetze" id="plaetze" role="img" aria-label="100 Plätze"></div>
+    <div class="stand" id="stand" aria-live="polite">100 Gründungs-Plätze. Einer davon ist deiner.</div>
+    <a class="btn big" id="platz" href="app/konto?platz=1">Mit TikTok Platz sichern</a>
+    <div class="sub" id="klein">Kostenlos, und dein Passwort sehen wir nie. Damit machst du beim Turnier mit: Andere Teilnehmer sehen deinen TikTok-Namen, dein Profilbild und deinen besten Clip, und eine KI von Anthropic prüft Titel, Vorschaubild und Länge deines besten Clips. Austreten geht jederzeit. Es gelten die <a href="regeln.html" style="color:var(--text)">Regeln</a>, die <a href="nutzungsbedingungen.html" style="color:var(--text)">Nutzungsbedingungen</a> und die <a href="datenschutz.html" style="color:var(--text)">Datenschutzerklärung</a>.</div>
   </section>
 
-  <h2 id="so-gehts">So funktioniert's</h2>
+  <h2>Dein Abzeichen</h2>
+  <div class="card gruender">
+    <div class="abz"><img src="logo-zeichen.svg" alt=""><div><strong>Gründungs-Clipper</strong><span>Nr. 1 bis 100</span></div></div>
+    <p>Die ersten 100 bekommen es mit ihrer eigenen Nummer. Es bleibt in deinem Profil, und danach gibt es keins mehr.</p>
+  </div>
+
+  <h2>So läuft es ab</h2>
   <div class="steps">
-    <div class="card"><span class="num">1</span><b style="display:inline">Mit TikTok anmelden</b><br><span>Wir lesen nur deine öffentlichen Clips und Zahlen. Dein Passwort sehen wir nie.</span></div>
-    <div class="card"><span class="num">2</span><b style="display:inline">Bei der Rangliste mitmachen</b><br><span>Kostenlos. Es zählt dein bester einzelner Clip des Monats. <a href="regeln.html" style="color:var(--accent)">Alle Regeln →</a></span></div>
-    <div class="card"><span class="num">3</span><b style="display:inline">Clipstar des Monats werden</b><br><span>Am 7. wird ausgewertet. Platz 1 gewinnt das Preisgeld und den Shoutout.</span></div>
+    <div class="card"><span class="num">1</span><b style="display:inline">Platz sichern</b><br><span>Einmal mit TikTok anmelden, Abzeichen bekommen. Wir lesen nur deine öffentlichen Clips und Zahlen.</span></div>
+    <div class="card"><span class="num">2</span><b style="display:inline">100 Clipper kommen zusammen</b><br><span>Vorher startet nichts. So trittst du gegen ein volles Feld an und nicht gegen drei Leute.</span></div>
+    <div class="card"><span class="num">3</span><b style="display:inline">Das Turnier startet</b><br><span>Am 1. des nächsten Monats. Der Starttag steht dann hier und in der App. Du postest einfach weiter wie immer. Dein bester Clip zählt automatisch.</span></div>
   </div>
 
   <div class="prize">
-    <div>Preisgeld für Platz 1, jeden Monat</div>
-    <div class="big">100&nbsp;€</div>
-    <div>Mehr Nutzer, höheres Preisgeld.</div>
+    <div>Das gibt es im Turnier zu gewinnen</div>
+    <div class="big">2 × 100&nbsp;€</div>
     <ul>
-      <li>für den Clip mit den meisten Aufrufen, und nochmal Preisgeld für die meisten Likes</li>
-      <li>Repost deines Clips auf dem Clipstar-TikTok und -Instagram</li>
-      <li>Shoutout mit deinem Account-Namen und Link zu deinem Profil. Neue Follower für dich.</li>
+      <li>100&nbsp;€ für den Clip mit den meisten Aufrufen</li>
+      <li>100&nbsp;€ für den Clip mit den meisten Likes</li>
+      <li>Für beide: Repost und Shoutout auf dem Clipstar-TikTok und -Instagram</li>
     </ul>
   </div>
 
-  <h2 style="text-align:center">Wer wird Clipstar des Monats?</h2>
-  <!-- Erklär-Video: Datei "clipstar-tutorial.mp4" in diesem Ordner -->
-  <div class="video" id="video">
-    <video src="clipstar-tutorial.mp4?v=3" poster="bilder/video-start.jpg" controls playsinline preload="none" onerror="this.parentNode.innerHTML='&lt;div class=&quot;soon&quot;&gt;&lt;b&gt;Das Erklär-Video kommt gleich&lt;/b&gt;In 2 Minuten siehst du hier die ganze App.&lt;/div&gt;'"></video>
-  </div>
-
-  <div class="cta">
-    <a class="btn" href="app/konto" style="text-decoration:none">Kostenlos mitmachen →</a>
-    <div class="sub">Direkt im Browser · iPhone-App kommt bald in den App Store</div>
-  </div>
-
-  <h2 id="funktionen">Was Clipstar noch kann</h2>
+  <h2>Das kannst du sofort nutzen</h2>
   <div class="features">
-    <div class="card"><b>Live-Rangliste</b><span>Sieh, wo du stehst, und wer gerade auf Platz 1 ist. Stündlich aktuell.</span></div>
-    <div class="card"><b>Bilanz</b><span>Welche Clips laufen, wann du posten solltest und welche Länge am besten zieht.</span></div>
-    <div class="card"><b>Meistgeclippte Streamer</b><span>Wer auf Twitch gerade am meisten geclippt wird, jede Woche neu.</span></div>
+    <div class="card"><b>Bilanz</b><span>Welche deiner Clips laufen, wann du posten solltest und welche Länge am besten zieht.</span></div>
     <div class="card"><b>Coach</b><span>Frag alles rund ums Clippen oder schick einen Screenshot deiner TikTok-Statistik.</span></div>
   </div>
-  <p style="margin:-20px 0 36px"><a href="funktionen.html" style="color:var(--accent)">Alle Funktionen mit Bildern aus der App →</a></p>
 
-  <h2 id="faq">Häufige Fragen</h2>
+  <h2>Häufige Fragen</h2>
   <div class="faq" style="margin-bottom:36px">
-    <details><summary>Was sieht Clipstar von meinem TikTok?</summary><p>Nur dein öffentliches Profil, deine Kontozahlen und deine öffentlichen Videos mit Aufrufen, Likes, Kommentaren und Teilungen. Keine privaten Videos, keine Nachrichten, nie dein Passwort.</p></details>
-    <details><summary>Kostet das etwas?</summary><p>Nein. Mitmachen ist immer kostenlos, und zum Start sind alle Funktionen für alle frei.</p></details>
-    <details><summary>Welche Clips zählen?</summary><p>Dein bester einzelner Clip des Monats, getrennt nach Aufrufen und Likes. Es zählen echte Clips von Streamern und anderen Personen des öffentlichen Lebens, keine KI-Videos. Der erste Monat ist Januar 2027.</p></details>
-    <details><summary>Wann wird ausgewertet?</summary><p>Immer am 7. des Folgemonats, für die Startrunde im Januar also am 7. Februar. Die Gewinner stehen danach in der App unter „Alle Gewinner“.</p></details>
-    <details><summary>Wie lösche ich mein Konto?</summary><p>In der App unter Profil → „Konto löschen“. Dann sind alle deine Daten weg.</p></details>
-    <p><a href="faq.html" style="color:var(--accent)">Alle Fragen →</a></p>
-  </div>
-
-  <div class="cta">
-    <div style="color:var(--muted);margin-bottom:6px">Noch nicht bereit? Sag uns, dass du dabei wärst.</div>
-    <button class="web" id="want" style="background:transparent;cursor:pointer;font-family:inherit">Ich würde mitmachen</button>
-    <div class="count" id="count"></div>
-    <form id="mail">
-      <input type="email" id="email" placeholder="E-Mail (freiwillig)" autocomplete="email">
-      <button type="submit">Bescheid geben</button>
-    </form>
+    <details><summary>Warum erst ab 100 Clippern?</summary><p>Weil ein Turnier nur mit genug Gegnern Spaß macht. Sobald 100 dabei sind, geht es am 1. des nächsten Monats los.</p></details>
+    <details><summary>Kann ich auch als Nummer 101 mitmachen?</summary><p>Ja. 100 ist der Startpunkt, keine Grenze. Nur das Gründungs-Abzeichen gibt es dann nicht mehr.</p></details>
+    <details><summary>Muss ich meine Clips hochladen?</summary><p>Nein. Du postest wie immer auf deinem TikTok, wir lesen die Zahlen dort automatisch.</p></details>
+    <details><summary>Welche Clips zählen?</summary><p>Echte Clips von Streamern und anderen Personen des öffentlichen Lebens, die im Turniermonat hochgeladen wurden. Keine KI-Videos.</p></details>
+    <details><summary>Kostet das etwas?</summary><p>Nein, Mitmachen ist kostenlos.</p></details>
   </div>
 </div>
-
 <footer>
   <a href="funktionen.html">Funktionen</a>·<a href="regeln.html">Regeln</a>·<a href="faq.html">FAQ</a>·<a href="ueber-uns.html">Über uns</a>
   <div style="margin-top:8px"><a href="app/konto">Anmelden</a>·<a href="datenschutz.html">Datenschutz</a>·<a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>·<a href="impressum.html">Impressum</a></div>
   <div style="margin-top:8px">Privacy Policy and Terms of Service in English: <a href="datenschutz.html#en" style="margin:0">Privacy</a> · <a href="nutzungsbedingungen.html#en" style="margin:0">Terms</a></div>
   <div style="margin-top:8px">© 2026 Clipstar · Henry Köhl, Osdorf · <a href="mailto:info@hk-novadesigns.de" style="margin:0">info@hk-novadesigns.de</a></div>
 </footer>
-
 <script>
-  // Preis-Zeile immer in einer Zeile: Schrift so weit verkleinern, bis sie in den Kasten passt
-  function fitPrize() {
-    const el = document.querySelector('.prize .big');
-    if (!el) return;
-    let size = 48;
-    el.style.fontSize = size + 'px';
-    while (el.scrollWidth > el.clientWidth && size > 12) { size -= 1; el.style.fontSize = size + 'px'; }
+  // Zähler: echte Zahl vom Server. Unter 30 Clippern schickt er keine Zahl, dann bleibt der Text ohne Zahl stehen.
+  const $ = (id) => document.getElementById(id);
+  const API = 'https://ngqcwsgkdcegdslhveko.supabase.co/functions/v1/tiktok-auth/spots';
+  function zeigen(count, full, startsAt) {
+    const naechster = full ? -1 : count ?? 0;
+    $('plaetze').innerHTML = Array.from({ length: 100 }, (_, i) =>
+      `<i class="${full || (count !== null && i < count) ? 'voll' : ''}${i === naechster ? ' du' : ''}"></i>`).join('');
+    if (full) {
+      const tag = startsAt ? new Date(startsAt).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', timeZone: 'Europe/Berlin' }) : null;
+      const laeuft = startsAt && new Date(startsAt) <= new Date();
+      $('titel').innerHTML = laeuft ? 'Das Turnier <em>läuft</em>' : 'Wir sind 100. <em>Es geht los.</em>';
+      $('unter').textContent = laeuft ? 'Du postest Clips von Streamern? Steig jetzt noch ein.'
+        : `Das Turnier startet ${tag ? `am ${tag}` : 'am 1. des nächsten Monats'}. Du kannst noch einsteigen.`;
+      $('stand').textContent = '100 Clipper haben es möglich gemacht';
+      $('platz').textContent = 'Mit TikTok mitmachen';
+    } else if (count !== null) {
+      $('stand').innerHTML = `<b>${Number(count)} von 100</b> Clippern sind dabei`;
+    }
   }
-  fitPrize();
-  window.addEventListener('resize', fitPrize);
-
-  const API = 'https://ngqcwsgkdcegdslhveko.supabase.co/functions/v1/tiktok-auth/interest';
-  const count = document.getElementById('count');
-  const form = document.getElementById('mail');
-  async function send(email) {
-    const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(email ? { email } : {}) });
-    return r.json();
-  }
-  // Ein Tipp zählt (ohne E-Mail). Danach erscheint freiwillig das E-Mail-Feld.
-  const btn = document.getElementById('want');
-  btn.addEventListener('click', async () => {
-    btn.disabled = true;
-    btn.textContent = 'Danke!';
-    try {
-      const d = await send();
-      count.textContent = d.count > 1 ? `Du und ${d.count - 1} andere wollen mitmachen. Willst du Bescheid bekommen, wenn's losgeht?` : 'Danke! Willst du Bescheid bekommen, wenn\'s losgeht?';
-    } catch { count.textContent = 'Danke! Willst du Bescheid bekommen, wenn\'s losgeht?'; }
-    form.classList.add('show');
-  });
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = document.getElementById('email').value.trim();
-    if (!email) return;
-    try { await send(email); } catch {}
-    form.innerHTML = '<div style="color:var(--accent);margin:auto">Eingetragen. Wir sagen dir Bescheid, sobald es losgeht.</div>';
-  });
+  zeigen(null, false, null);
+  fetch(API).then((r) => (r.ok ? r.json() : null)).then((d) => d && zeigen(d.count, d.full, d.startsAt)).catch(() => {});
 </script>
 </body>
 </html>
