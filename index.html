@@ -31,7 +31,13 @@
   .faq summary{cursor:pointer;font-weight:700}
   .faq p{color:var(--muted);margin:8px 0 0}
   .sub{color:var(--muted);font-size:14px;margin-top:10px}
-  .hero{padding:30px 0 10px;text-align:center}
+  .hero{padding:14px 0 34px;text-align:center}
+  .pill{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700;margin-bottom:16px}
+  .btn.big{display:block;max-width:420px;margin:22px auto 0;text-decoration:none;font-size:21px;padding:19px 20px}
+  .quick{list-style:none;margin:26px auto 0;padding:0;max-width:560px;text-align:left;display:grid;gap:12px}
+  .quick li{color:var(--muted);padding-left:30px;position:relative}
+  .quick li:before{content:"✓";position:absolute;left:4px;color:var(--accent);font-weight:900}
+  .quick b{color:var(--text)}
   .hero h1{font-size:clamp(30px,7vw,48px);line-height:1.12;margin:0 0 14px;font-weight:800}
   .hero h1 em{font-style:normal;color:var(--accent)}
   .hero p{color:var(--muted);font-size:18px;margin:0 auto;max-width:560px}
@@ -59,7 +65,7 @@
   .card span{color:var(--muted)}
   .num{color:var(--accent);font-weight:900;font-size:22px;margin-right:6px}
   footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px;text-align:center}
-  footer a{color:var(--muted);margin:0 8px}
+  footer a{color:var(--muted);margin:0 8px;display:inline-block}
   @media(min-width:640px){.features{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -78,28 +84,29 @@
   <div class="mnav"><a href="index.html" class="on">Start</a> <a href="funktionen.html">Funktionen</a> <a href="regeln.html">Regeln</a> <a href="faq.html">FAQ</a> <a href="ueber-uns.html">Über uns</a></div>
 
   <section class="hero">
-    <h1>Wer wird <em>Clipstar</em> des Monats?</h1>
-    <p><strong style="color:var(--accent)">Jeden Monat Preisgeld:</strong> Dein bester TikTok-Clip gewinnt, und wir pushen deinen Account auf unserem TikTok und Insta. Die Rangliste für deutsche Clipper.</p>
+    <div class="pill">★ Startrunde: Januar 2027</div>
+    <h1>Gewinne <em>100&nbsp;€</em> mit deinem besten Clip</h1>
+    <p>Du postest Clips von Streamern? Dann mach mit. Der beste Clip des Monats gewinnt.</p>
+    <a class="btn big" href="app/konto">Kostenlos mitmachen →</a>
+    <div class="sub">Mit TikTok anmelden, bei der Rangliste mitmachen, fertig. Dein Passwort sehen wir nie.</div>
+    <ul class="quick">
+      <li><b>Du postest wie immer</b> auf deinem TikTok. Hochladen musst du hier nichts.</li>
+      <li><b>Dein bester Clip zählt automatisch.</b> 100&nbsp;€ für die meisten Aufrufe, 100&nbsp;€ für die meisten Likes.</li>
+      <li><b>Noch sind wenige dabei.</b> Deine Chance ist gerade richtig hoch.</li>
+    </ul>
   </section>
 
-  <!-- Erklär-Video: Datei "clipstar-tutorial.mp4" in diesen Ordner legen, dann erscheint es hier -->
-  <div class="video" id="video">
-    <video src="clipstar-tutorial.mp4?v=3" controls playsinline preload="metadata" onerror="this.parentNode.innerHTML='&lt;div class=&quot;soon&quot;&gt;&lt;b&gt;Das Erklär-Video kommt gleich&lt;/b&gt;In 60 Sekunden siehst du hier die ganze App.&lt;/div&gt;'"></video>
-  </div>
-
-  <div class="cta">
-    <a class="btn" href="app/konto" style="text-decoration:none">Mit TikTok anmelden →</a>
-    <div class="sub">Kostenlos · direkt im Browser · iPhone-App kommt bald in den App Store</div>
-  </div>
-
-  <div class="card" style="margin-bottom:24px;border-color:var(--accent)">
-    <b>★ Startrunde: Januar 2027</b>
-    <span>Januar ist das allererste Clipstar-Turnier. Noch sind wenige dabei, deine Chance auf Platz 1 ist also so hoch wie nie. Zum Start sind alle Funktionen für alle kostenlos.</span>
+  <h2 id="so-gehts">So funktioniert's</h2>
+  <div class="steps">
+    <div class="card"><span class="num">1</span><b style="display:inline">Mit TikTok anmelden</b><br><span>Wir lesen nur deine öffentlichen Clips und Zahlen. Dein Passwort sehen wir nie.</span></div>
+    <div class="card"><span class="num">2</span><b style="display:inline">Bei der Rangliste mitmachen</b><br><span>Kostenlos. Es zählt dein bester einzelner Clip des Monats. <a href="regeln.html" style="color:var(--accent)">Alle Regeln →</a></span></div>
+    <div class="card"><span class="num">3</span><b style="display:inline">Clipstar des Monats werden</b><br><span>Am 7. wird ausgewertet. Platz 1 gewinnt das Preisgeld und den Shoutout.</span></div>
   </div>
 
   <div class="prize">
     <div>Preisgeld für Platz 1, jeden Monat</div>
-    <div class="big">100 € (mehr Nutzer, höheres Preisgeld)</div>
+    <div class="big">100&nbsp;€</div>
+    <div>Mehr Nutzer, höheres Preisgeld.</div>
     <ul>
       <li>für den Clip mit den meisten Aufrufen, und nochmal Preisgeld für die meisten Likes</li>
       <li>Repost deines Clips auf dem Clipstar-TikTok und -Instagram</li>
@@ -107,11 +114,15 @@
     </ul>
   </div>
 
-  <h2 id="so-gehts">So funktioniert's</h2>
-  <div class="steps">
-    <div class="card"><span class="num">1</span><b style="display:inline">Mit TikTok anmelden</b><br><span>Wir lesen nur deine öffentlichen Clips und Zahlen. Dein Passwort sehen wir nie.</span></div>
-    <div class="card"><span class="num">2</span><b style="display:inline">Bei der Rangliste mitmachen</b><br><span>Kostenlos. Es zählt dein bester einzelner Clip des Monats. <a href="regeln.html" style="color:var(--accent)">Alle Regeln →</a></span></div>
-    <div class="card"><span class="num">3</span><b style="display:inline">Clipstar des Monats werden</b><br><span>Am 7. wird ausgewertet. Platz 1 gewinnt das Preisgeld und den Shoutout.</span></div>
+  <h2 style="text-align:center">Wer wird Clipstar des Monats?</h2>
+  <!-- Erklär-Video: Datei "clipstar-tutorial.mp4" in diesem Ordner -->
+  <div class="video" id="video">
+    <video src="clipstar-tutorial.mp4?v=3" poster="bilder/video-start.jpg" controls playsinline preload="none" onerror="this.parentNode.innerHTML='&lt;div class=&quot;soon&quot;&gt;&lt;b&gt;Das Erklär-Video kommt gleich&lt;/b&gt;In 2 Minuten siehst du hier die ganze App.&lt;/div&gt;'"></video>
+  </div>
+
+  <div class="cta">
+    <a class="btn" href="app/konto" style="text-decoration:none">Kostenlos mitmachen →</a>
+    <div class="sub">Direkt im Browser · iPhone-App kommt bald in den App Store</div>
   </div>
 
   <h2 id="funktionen">Was Clipstar noch kann</h2>
