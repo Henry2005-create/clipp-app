@@ -158,6 +158,14 @@
 <script>
   // Zähler: echte Zahl vom Server. Unter 30 Clippern schickt er keine Zahl, dann bleibt der Text ohne Zahl stehen.
   const $ = (id) => document.getElementById(id);
+  // Schon angemeldet? Dann nicht wieder nach der Anmeldung fragen (30.12.2026)
+  let angemeldet = false;
+  try { angemeldet = !!localStorage.getItem('clipper_session'); } catch {}
+  if (angemeldet) {
+    document.querySelectorAll('a[href="app/konto"]').forEach((a) => { a.textContent = 'Mein Profil'; });
+    $('platz').textContent = 'Weiter zu deinem Profil';
+    $('platz').href = 'app/konto';
+  }
   const API = 'https://ngqcwsgkdcegdslhveko.supabase.co/functions/v1/tiktok-auth/spots';
   function zeigen(count, full, startsAt) {
     const naechster = full ? -1 : count ?? 0;
@@ -170,7 +178,7 @@
       $('unter').textContent = laeuft ? 'Du postest Clips von Streamern? Steig jetzt noch ein.'
         : `Das Turnier startet ${tag ? `am ${tag}` : 'am 1. des nächsten Monats'}. Du kannst noch einsteigen.`;
       $('stand').textContent = '100 Clipper haben es möglich gemacht';
-      $('platz').textContent = 'Mit TikTok mitmachen';
+      if (!angemeldet) $('platz').textContent = 'Mit TikTok mitmachen';
     } else if (count !== null) {
       $('stand').innerHTML = `<b>${Number(count)} von 100</b> Clippern sind dabei`;
     }

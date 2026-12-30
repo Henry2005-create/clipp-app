@@ -101,5 +101,13 @@ footer a{color:var(--muted);margin:0 8px}
   <div style="margin-top:8px">Privacy Policy and Terms of Service in English: <a href="datenschutz.html#en" style="margin:0">Privacy</a> · <a href="nutzungsbedingungen.html#en" style="margin:0">Terms</a></div>
   <div style="margin-top:8px">© 2026 Clipstar · Henry Köhl, Osdorf · <a href="mailto:info@hk-novadesigns.de" style="margin:0">info@hk-novadesigns.de</a></div>
 </footer>
+<script>
+  // Schon angemeldet? Dann nicht wieder nach der Anmeldung fragen (30.12.2026)
+  try {
+    if (localStorage.getItem('clipper_session')) document.querySelectorAll('a[href="app/konto"]').forEach((a) => {
+      if (/anmelden/i.test(a.textContent)) a.textContent = 'Mein Profil';
+    });
+  } catch {}
+</script>
 </body>
 </html>
